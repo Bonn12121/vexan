@@ -1,0 +1,642 @@
+/* --- Design System & CSS Variables --- */
+:root {
+    --bg-base: #050508;
+    --bg-card: rgba(10, 6, 15, 0.72);
+    --bg-card-hover: rgba(16, 9, 24, 0.85);
+    
+    /* Diavolo / King Crimson Palette */
+    --accent-crimson: #e6004c;
+    --accent-crimson-glow: rgba(230, 0, 76, 0.55);
+    --accent-pink: #ff5fa2;
+    --accent-pink-glow: rgba(255, 95, 162, 0.4);
+    --accent-emerald: #00f5b4;
+    --accent-emerald-glow: rgba(0, 245, 180, 0.5);
+    --accent-dark-purple: #130722;
+    
+    /* Text Colors */
+    --text-main: #fcfbfe;
+    --text-muted: #8c8695;
+    --text-accent: #ffb3d1;
+    
+    /* Transitions & Borders */
+    --border-glow: rgba(230, 0, 76, 0.2);
+    --border-glass: rgba(255, 255, 255, 0.05);
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Base & Scrollbar --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-base);
+    overflow: hidden; /* Minimalist bio, no scrolling required */
+}
+
+body {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background-image: 
+        linear-gradient(to bottom, rgba(5, 5, 8, 0.42), rgba(19, 7, 34, 0.55)),
+        url('background.png?v=7');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Custom Scrollbar (if any) */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--accent-crimson);
+    border-radius: 3px;
+}
+
+/* --- Background Grid & Particles --- */
+#shard-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(to right, rgba(230, 0, 76, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(230, 0, 76, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- Floating Ambient Glow Orbs --- */
+.bg-glows {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.18;
+    mix-blend-mode: screen;
+    animation: float-glow 20s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+    top: -10%;
+    left: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, var(--accent-crimson) 0%, transparent 70%);
+    animation-duration: 25s;
+}
+
+.orb-2 {
+    bottom: -15%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, var(--accent-dark-purple) 0%, transparent 70%);
+    animation-duration: 30s;
+}
+
+.orb-3 {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, var(--accent-pink-glow) 0%, transparent 70%);
+    animation-duration: 18s;
+}
+
+@keyframes float-glow {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        transform: translate(6%, 8%) scale(1.15);
+    }
+}
+
+/* --- Cursor Spotlight Glow --- */
+#cursor-glow {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(230, 0, 76, 0.09) 0%, rgba(19, 7, 34, 0.2) 50%, transparent 70%);
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: screen;
+    transition: width 0.3s, height 0.3s;
+}
+
+/* --- Time Erase Entry Preloader --- */
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #030305;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.8s;
+}
+
+/* Transition classes for Glitch Shatter Effect */
+#loader.shattered {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(1.1);
+}
+
+.loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 480px;
+    width: 90%;
+}
+
+/* Glitch Title text */
+.loader-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 16px;
+    color: #fff;
+    text-indent: 16px; /* Offset spacing for centering */
+    margin-bottom: 24px;
+    animation: loader-pulse 2s infinite alternate ease-in-out;
+}
+
+@keyframes loader-pulse {
+    0% {
+        opacity: 0.7;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+    100% {
+        opacity: 1;
+        text-shadow: 0 0 20px var(--accent-crimson-glow);
+    }
+}
+
+.loader-track {
+    width: 180px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 1px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+#loader-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-crimson), var(--accent-pink));
+    box-shadow: 0 0 8px var(--accent-pink);
+    transition: width 0.1s ease-out;
+}
+
+#loader-counter {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+}
+
+/* --- Floating Speaker Icon (Top Left) --- */
+.speaker-btn {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    background: rgba(10, 6, 15, 0.4);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(10px);
+    color: var(--text-muted);
+    font-size: 1rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.speaker-btn:hover {
+    color: var(--accent-pink);
+    border-color: rgba(255, 95, 162, 0.3);
+    box-shadow: 0 0 15px rgba(255, 95, 162, 0.15);
+    transform: scale(1.08);
+}
+
+/* --- Main App Container & Card Reveal --- */
+#app {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1), filter 1.5s ease-out, transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: scale(0.96);
+    pointer-events: none;
+}
+
+#app.blurred {
+    filter: blur(20px);
+}
+
+#app.active {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+    pointer-events: all;
+}
+
+/* --- Profile Card (Minimalist Glassmorphism) --- */
+.profile-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 
+        0 24px 80px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 0 40px rgba(230, 0, 76, 0.03);
+    width: 390px;
+    border-radius: 24px;
+    padding: 3rem 2.2rem 2.2rem 2.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    backdrop-filter: blur(25px) saturate(160%);
+    -webkit-backdrop-filter: blur(25px) saturate(160%);
+    transition: border-color 0.5s, box-shadow 0.5s, transform 0.1s ease-out;
+    transform-style: preserve-3d;
+}
+
+.profile-card:hover {
+    border-color: rgba(255, 95, 162, 0.15);
+    box-shadow: 
+        0 30px 90px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 0 50px rgba(230, 0, 76, 0.07);
+}
+
+/* 3D Translation elements */
+.avatar-container, .name-container, .sub-label, .profile-bio, .links-wrapper, .card-footer {
+    transform: translateZ(30px);
+}
+
+/* --- Octagonal Avatar Container --- */
+.avatar-container {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Double glowing dashed rotating ring */
+.avatar-border-ring {
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 95, 162, 0.45);
+    animation: ring-spin 25s linear infinite;
+    pointer-events: none;
+}
+
+.avatar-container::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    right: -12px;
+    bottom: -12px;
+    border-radius: 50%;
+    border: 1px dotted rgba(0, 245, 180, 0.3);
+    animation: ring-spin-reverse 35s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes ring-spin {
+    100% { transform: rotate(360deg); }
+}
+@keyframes ring-spin-reverse {
+    100% { transform: rotate(-360deg); }
+}
+
+/* Hexagon / Octagon anime frame */
+.avatar-hexagon {
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    background: linear-gradient(135deg, var(--accent-crimson), var(--accent-pink));
+    padding: 2px; /* Border thickness */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(230, 0, 76, 0.35);
+}
+
+.profile-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    background-color: var(--accent-dark-purple);
+    transition: transform 0.5s ease;
+}
+
+.profile-card:hover .profile-avatar {
+    transform: scale(1.05);
+}
+
+/* Green online status badge */
+.status-indicator {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 14px;
+    height: 14px;
+    background-color: var(--accent-emerald);
+    border: 2px solid #0a060f;
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent-emerald);
+    z-index: 10;
+}
+
+/* --- Name & Verification --- */
+.name-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.profile-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.verified-badge {
+    color: var(--accent-emerald);
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    filter: drop-shadow(0 0 6px rgba(0, 245, 180, 0.35));
+}
+
+/* Monospace details */
+.sub-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    color: var(--accent-pink);
+    margin-bottom: 22px;
+    font-weight: 500;
+}
+
+/* --- Bio text --- */
+.profile-bio {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 32px;
+    max-width: 320px;
+}
+
+/* --- Links Section & Buttons --- */
+.links-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 36px;
+}
+
+.link-btn {
+    width: 100%;
+    text-decoration: none;
+    border: 1px solid var(--border-glass);
+    background: rgba(255, 255, 255, 0.015);
+    border-radius: 14px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    display: block;
+    transition: var(--transition-smooth);
+}
+
+.btn-inner {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-icon {
+    font-size: 1.3rem;
+    width: 24px;
+    text-align: center;
+    transition: var(--transition-smooth);
+}
+
+.btn-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.btn-handle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-left: auto;
+    transition: var(--transition-smooth);
+}
+
+/* Hover Actions */
+.link-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: var(--transition-smooth);
+    z-index: 1;
+}
+
+/* TikTok Hover Vibe */
+.btn-tiktok:hover {
+    border-color: rgba(0, 245, 180, 0.25);
+    box-shadow: 
+        0 0 20px rgba(0, 245, 180, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.02);
+    transform: translateY(-2px);
+}
+.btn-tiktok::before {
+    background: radial-gradient(circle at 10% 50%, rgba(0, 245, 180, 0.06), transparent 70%);
+}
+.btn-tiktok:hover::before {
+    opacity: 1;
+}
+.btn-tiktok:hover .btn-icon {
+    color: var(--accent-emerald);
+    transform: scale(1.15) rotate(-5deg);
+    filter: drop-shadow(0 0 6px var(--accent-emerald-glow));
+}
+.btn-tiktok:hover .btn-handle {
+    color: var(--accent-emerald);
+}
+
+/* Discord Hover Vibe */
+.btn-discord:hover {
+    border-color: rgba(255, 95, 162, 0.25);
+    box-shadow: 
+        0 0 20px rgba(255, 95, 162, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.02);
+    transform: translateY(-2px);
+}
+.btn-discord::before {
+    background: radial-gradient(circle at 10% 50%, rgba(255, 95, 162, 0.06), transparent 70%);
+}
+.btn-discord:hover::before {
+    opacity: 1;
+}
+.btn-discord:hover .btn-icon {
+    color: var(--accent-pink);
+    transform: scale(1.15) rotate(5deg);
+    filter: drop-shadow(0 0 6px var(--accent-pink-glow));
+}
+.btn-discord:hover .btn-handle {
+    color: var(--accent-pink);
+}
+
+/* --- Discord Clipboard Copy & Toast --- */
+.copy-toast {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: rgba(0, 245, 180, 0.95);
+    color: #030305;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: 0.5px;
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 5px 15px rgba(0, 245, 180, 0.4);
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.copy-toast.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* --- Card Footer --- */
+.card-footer {
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    padding-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.branding {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 440px) {
+    body {
+        padding: 1.5rem;
+    }
+    
+    .profile-card {
+        width: 100%;
+        padding: 2.5rem 1.6rem 1.6rem 1.6rem;
+    }
+    
+    .glitch-title {
+        font-size: 2.8rem;
+        letter-spacing: 8px;
+    }
+    
+    .profile-name {
+        font-size: 1.8rem;
+    }
+}

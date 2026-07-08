@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vexan | Bio Portal</title>
+    <meta name="description" content="Official bio and portal of Vexan. Only the results remain.">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Space Grotesk for bold tuff headers, Share Tech Mono for cyber details, Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css?v=7">
+    <!-- Script -->
+    <script src="script.js?v=7" defer></script>
+</head>
+<body>
+
+    <!-- Particle Canvas for Rising Crimson Shards -->
+    <canvas id="shard-canvas"></canvas>
+    
+    <!-- Ambient Overlay Grid -->
+    <div class="grid-overlay"></div>
+    
+    <!-- Floating Ambient Glow Orbs -->
+    <div class="bg-glows">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <!-- Cursor Spotlight Glow -->
+    <div id="cursor-glow"></div>
+
+    <!-- Modern Typographic Preloader -->
+    <div id="loader">
+        <div class="loader-content">
+            <h1 class="loader-title">VEXAN</h1>
+            <div class="loader-track">
+                <div id="loader-progress"></div>
+            </div>
+            <div id="loader-counter">00%</div>
+        </div>
+    </div>
+
+    <!-- Top Left Speaker Button -->
+    <button id="speaker-btn" class="speaker-btn" title="Toggle Music">
+        <i class="fas fa-volume-mute" id="speaker-icon"></i>
+    </button>
+
+    <!-- Main Container -->
+    <div id="app" class="blurred">
+        
+        <!-- Minimalist Profile Card -->
+        <main class="profile-card" data-tilt>
+            <div class="card-glow"></div>
+            
+            <!-- Octagonal Avatar Container -->
+            <div class="avatar-container">
+                <div class="avatar-border-ring"></div>
+                <div class="avatar-hexagon">
+                    <img src="avatar.png" alt="Vexan Avatar" class="profile-avatar">
+                </div>
+                <div class="status-indicator" title="Active"></div>
+            </div>
+
+            <!-- Name and Verification -->
+            <div class="name-container">
+                <h1 class="profile-name">VEXAN</h1>
+                <span class="verified-badge" title="Verified Emperor"><i class="fas fa-circle-check"></i></span>
+            </div>
+
+            <!-- Monospace Label -->
+            <div class="sub-label">// KING CRIMSON</div>
+
+            <!-- Core Bio Quote -->
+            <p class="profile-bio">
+                "The passage of time is erased... and only the results remain."
+            </p>
+
+            <!-- Links Section -->
+            <div class="links-wrapper">
+                <!-- TikTok Button -->
+                <a href="https://www.tiktok.com/@itzz_vexan?is_from_webapp=1&sender_device=pc" target="_blank" class="link-btn btn-tiktok">
+                    <div class="btn-inner">
+                        <i class="fab fa-tiktok btn-icon"></i>
+                        <span class="btn-text">TikTok</span>
+                        <span class="btn-handle">@itzz_vexan</span>
+                    </div>
+                </a>
+
+                <!-- Discord Copy Button -->
+                <button id="discord-btn" class="link-btn btn-discord" data-copy="ykvexan.">
+                    <div class="btn-inner">
+                        <i class="fab fa-discord btn-icon"></i>
+                        <span class="btn-text">Discord</span>
+                        <span class="btn-handle" id="discord-handle">ykvexan.</span>
+                    </div>
+                    <span id="copy-toast" class="copy-toast">Copied!</span>
+                </button>
+            </div>
+
+            <!-- Card Footer details -->
+            <div class="card-footer">
+                <div class="branding">
+                    // vexan.vercel.app
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>
